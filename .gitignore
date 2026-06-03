@@ -1,0 +1,41 @@
+# dependencies
+node_modules
+
+# testing
+coverage
+
+# production
+build
+dist
+.output
+storybook-static
+
+# env files
+.env
+.env.local
+.env.*.local
+.env.production
+
+# misc
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# cache
+.cache
+*.tsbuildinfo
+
+# TanStack Router generated files
+.tanstack
+
+# local-only workflow / spec files (kept out of the published repo)
+tasks
+booq-takehome-requirements.md

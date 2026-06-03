@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@booq/ui": ["../../packages/ui"],
+      "@booq/ui/*": ["../../packages/ui/*"],
+      "@booq/i18n": ["../../packages/i18n"],
+      "@booq/i18n/*": ["../../packages/i18n/*"],
+      "@booq/format": ["../../packages/format"],
+      "@booq/format/*": ["../../packages/format/*"]
+    }
+  },
+  "include": ["src/**/*", "vite.config.ts"],
+  "exclude": ["node_modules", "build", "dist"]
+}

@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "paths": {
+      "@booq/ui": ["./packages/ui"],
+      "@booq/ui/*": ["./packages/ui/*"],
+      "@booq/i18n": ["./packages/i18n"],
+      "@booq/i18n/*": ["./packages/i18n/*"],
+      "@booq/format": ["./packages/format"],
+      "@booq/format/*": ["./packages/format/*"]
+    }
+  },
+  "include": [
+    "packages/ui/**/*.ts",
+    "packages/ui/**/*.tsx",
+    "packages/i18n/**/*.ts",
+    "packages/i18n/**/*.tsx",
+    "packages/format/**/*.ts",
+    "packages/format/**/*.tsx"
+  ],
+  "exclude": ["node_modules", "**/node_modules", "**/dist", "**/build", "apps/**"]
+}

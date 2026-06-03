@@ -1,0 +1,92 @@
+{
+  "general": {
+    "loading": "Loading…",
+    "retry": "Retry",
+    "error": {
+      "title": "Something went wrong",
+      "description": "We couldn't load this data. Please try again."
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "search": {
+      "placeholder": "Search by project or client…"
+    },
+    "filter": {
+      "all": "All industries"
+    },
+    "columns": {
+      "project": "Project",
+      "client": "Client",
+      "target": "Target",
+      "industry": "Industry",
+      "members": "Members"
+    },
+    "empty": {
+      "title": "No projects match"
+    },
+    "status": {
+      "archived": "Archived"
+    }
+  },
+  "projectDetail": {
+    "back": "Back to projects",
+    "notFound": {
+      "title": "Project not found",
+      "description": "This project doesn't exist or may have been removed."
+    },
+    "metadata": {
+      "client": "Client",
+      "target": "Target",
+      "industry": "Industry",
+      "fteBucket": "FTE bucket",
+      "revenueBucket": "Revenue bucket"
+    },
+    "members": {
+      "title": "Members",
+      "empty": "No members yet.",
+      "readOnly": "Archived — read-only",
+      "columns": {
+        "name": "Name",
+        "role": "Role"
+      }
+    },
+    "entities": {
+      "title": "Entities",
+      "columns": {
+        "name": "Name",
+        "currency": "Currency",
+        "dateRange": "Date range",
+        "status": "Status"
+      },
+      "active": "Active",
+      "inactive": "Inactive",
+      "empty": "No entities."
+    }
+  },
+  "addMember": {
+    "title": "Add member",
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Full name",
+      "email": "Email",
+      "emailPlaceholder": "name@company.com",
+      "role": "Role"
+    },
+    "roles": {
+      "owner": "Owner",
+      "member": "Member"
+    },
+    "errors": {
+      "nameRequired": "Name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "roleRequired": "Select a role"
+    },
+    "submit": "Add member",
+    "submitting": "Adding…",
+    "cancel": "Cancel",
+    "success": "Member added",
+    "error": "Couldn't add member. Please try again."
+  }
+}

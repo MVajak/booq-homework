@@ -1,0 +1,40 @@
+{
+  "name": "@booq/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@booq/format": "workspace:*",
+    "@booq/i18n": "workspace:*",
+    "@booq/ui": "workspace:*",
+    "@tanstack/react-query": "^5.90.11",
+    "@tanstack/react-router": "^1.135.2",
+    "@tanstack/react-table": "^8.21.3",
+    "lodash.debounce": "^4.0.8",
+    "lucide-react": "^1.17.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.70.0",
+    "react-i18next": "^17.0.8",
+    "sonner": "^2.0.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.17",
+    "@tanstack/react-router-devtools": "^1.135.2",
+    "@tanstack/router-plugin": "^1.135.2",
+    "@types/lodash.debounce": "^4.0.9",
+    "@types/node": "^25.9.1",
+    "@types/react": "^19.1.5",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^6.0.2",
+    "tailwindcss": "^4.1.17",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16"
+  }
+}
