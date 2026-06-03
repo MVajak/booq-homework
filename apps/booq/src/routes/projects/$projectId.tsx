@@ -12,6 +12,7 @@ import { ProjectMeta } from '@/domains/projects/components/ProjectMeta';
 import { projectQuery } from '@/domains/projects/queries';
 import { ErrorLayout } from '@/layouts/ErrorLayout';
 import { LoadingLayout } from '@/layouts/LoadingLayout';
+import { NotFoundLayout } from '@/layouts/NotFoundLayout';
 import { PageLayout } from '@/layouts/PageLayout';
 
 export const Route = createFileRoute('/projects/$projectId')({
@@ -38,13 +39,7 @@ function BackButton({ label }: { label: string }) {
 function ProjectNotFound() {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col items-center justify-center gap-4 px-6 py-24 text-center">
-      <div className="space-y-1">
-        <p className="text-foreground text-title-small-bold">{t('projectDetail.notFound.title')}</p>
-        <p className="max-w-sm text-body-small text-muted-foreground">{t('projectDetail.notFound.description')}</p>
-      </div>
-      <BackButton label={t('projectDetail.back')} />
-    </div>
+    <NotFoundLayout title={t('projectDetail.notFound.title')} description={t('projectDetail.notFound.description')} />
   );
 }
 
