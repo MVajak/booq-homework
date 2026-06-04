@@ -62,6 +62,7 @@ function ProjectsListPage() {
           industry={industry}
           onIndustryChange={setIndustry}
           industries={industries}
+          resultCount={filtered.length}
         />
       </div>
 

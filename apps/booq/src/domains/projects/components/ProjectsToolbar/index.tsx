@@ -17,6 +17,8 @@ interface ProjectsToolbarProps {
   onIndustryChange: (value: Project['industry']) => void;
   /** Industry options, including `ALL_INDUSTRIES` first. */
   industries: Project['industry'][];
+  /** Number of projects matching the current search/filter. */
+  resultCount: number;
 }
 
 const SEARCH_DEBOUNCE_MS = 250;
@@ -27,6 +29,7 @@ export function ProjectsToolbar({
   industry,
   onIndustryChange,
   industries,
+  resultCount,
 }: ProjectsToolbarProps) {
   const { t } = useTranslation();
   const [inputValue, setInputValue] = useState(search);
@@ -71,6 +74,10 @@ export function ProjectsToolbar({
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
+
+      <span className="ml-auto text-body-small text-muted-foreground tabular-nums">
+        {t('projects.count', { count: resultCount })}
+      </span>
     </div>
   );
 }

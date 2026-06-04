@@ -1,5 +1,6 @@
 import { type KeyboardEvent, useMemo } from 'react';
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
+import { SearchXIcon } from 'lucide-react';
 
 import { useTranslation } from '@booq/i18n';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@booq/ui';
@@ -49,7 +50,7 @@ export function ProjectsTable({ data, onRowClick, emptyMessage }: ProjectsTableP
           table.getRowModel().rows.map((row) => (
             <TableRow
               key={row.id}
-              className="cursor-pointer"
+              className="group cursor-pointer"
               tabIndex={0}
               onClick={() => onRowClick?.(row.original)}
               onKeyDown={(event) => handleRowKeyDown(event, row.original)}
@@ -61,8 +62,11 @@ export function ProjectsTable({ data, onRowClick, emptyMessage }: ProjectsTableP
           ))
         ) : (
           <TableRow>
-            <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground">
-              {emptyMessage ?? t('projects.empty.title')}
+            <TableCell colSpan={columns.length} className="h-28 text-center">
+              <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                <SearchXIcon className="size-5" />
+                <span className="text-body-small">{emptyMessage ?? t('projects.empty.title')}</span>
+              </div>
             </TableCell>
           </TableRow>
         )}

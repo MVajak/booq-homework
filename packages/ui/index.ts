@@ -9,6 +9,7 @@ export {
   DialogTitle,
   DialogTrigger,
 } from './components/Dialog';
+export { Dot } from './components/Dot';
 export { Field, FieldError, FieldLabel } from './components/Field';
 export { Input } from './components/Input';
 export {

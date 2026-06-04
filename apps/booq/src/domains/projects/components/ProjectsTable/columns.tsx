@@ -1,4 +1,5 @@
 import { createColumnHelper } from '@tanstack/react-table';
+import { ChevronRightIcon } from 'lucide-react';
 
 import type { TFunction } from '@booq/i18n';
 import { Badge } from '@booq/ui';
@@ -39,6 +40,13 @@ export function getProjectsColumns(t: TFunction) {
       id: 'members',
       header: () => <div className="text-right">{t('projects.columns.members')}</div>,
       cell: (info) => <div className="text-right font-mono tabular-nums">{info.getValue()}</div>,
+    }),
+    helper.display({
+      id: 'chevron',
+      header: () => null,
+      cell: () => (
+        <ChevronRightIcon className="size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+      ),
     }),
   ];
 }

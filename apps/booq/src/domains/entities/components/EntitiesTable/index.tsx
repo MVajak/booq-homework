@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
+import { InboxIcon } from 'lucide-react';
 
 import { useFormat } from '@booq/format';
 import { useTranslation } from '@booq/i18n';
@@ -47,8 +48,11 @@ export function EntitiesTable({ data }: EntitiesTableProps) {
           ))
         ) : (
           <TableRow>
-            <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground">
-              {t('projectDetail.entities.empty')}
+            <TableCell colSpan={columns.length} className="h-28 text-center">
+              <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                <InboxIcon className="size-5" />
+                <span className="text-body-small">{t('projectDetail.entities.empty')}</span>
+              </div>
             </TableCell>
           </TableRow>
         )}

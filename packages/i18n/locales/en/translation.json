@@ -32,7 +32,9 @@
     },
     "status": {
       "archived": "Archived"
-    }
+    },
+    "count_one": "{{count}} project",
+    "count_other": "{{count}} projects"
   },
   "projectDetail": {
     "back": "Back to projects",

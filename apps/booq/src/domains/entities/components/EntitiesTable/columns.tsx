@@ -2,7 +2,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 
 import type { useFormat } from '@booq/format';
 import type { TFunction } from '@booq/i18n';
-import { Badge } from '@booq/ui';
+import { Badge, Dot } from '@booq/ui';
 
 import type { Entity } from '../../types';
 
@@ -32,12 +32,11 @@ export function getEntitiesColumns(t: TFunction, fmt: Formatter) {
     }),
     helper.accessor('is_active', {
       header: t('projectDetail.entities.columns.status'),
-      cell: (info) =>
-        info.getValue() ? (
-          <Badge variant="success">{t('projectDetail.entities.active')}</Badge>
-        ) : (
-          <Badge variant="secondary">{t('projectDetail.entities.inactive')}</Badge>
-        ),
+      cell: (info) => (
+        <Dot variant={info.getValue() ? 'success' : 'default'}>
+          {t(info.getValue() ? 'projectDetail.entities.active' : 'projectDetail.entities.inactive')}
+        </Dot>
+      ),
     }),
   ];
 }

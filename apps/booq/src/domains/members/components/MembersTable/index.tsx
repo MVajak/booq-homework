@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
+import { UsersIcon } from 'lucide-react';
 
 import { useTranslation } from '@booq/i18n';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@booq/ui';
@@ -47,8 +48,11 @@ export function MembersTable({ data, onRemove }: MembersTableProps) {
           ))
         ) : (
           <TableRow>
-            <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground">
-              {t('projectDetail.members.empty')}
+            <TableCell colSpan={columns.length} className="h-28 text-center">
+              <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                <UsersIcon className="size-5" />
+                <span className="text-body-small">{t('projectDetail.members.empty')}</span>
+              </div>
             </TableCell>
           </TableRow>
         )}
