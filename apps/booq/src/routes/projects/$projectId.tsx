@@ -8,6 +8,7 @@ import { Badge, Button, Section } from '@booq/ui';
 import { EntitiesTable } from '@/domains/entities/components/EntitiesTable';
 import { AddMemberDialog } from '@/domains/members/components/AddMemberDialog';
 import { MembersTable } from '@/domains/members/components/MembersTable';
+import { useRemoveMember } from '@/domains/members/mutations';
 import { ProjectMeta } from '@/domains/projects/components/ProjectMeta';
 import { projectQuery } from '@/domains/projects/queries';
 import { ErrorLayout } from '@/layouts/ErrorLayout';
@@ -47,6 +48,7 @@ function ProjectDetailPage() {
   const { t } = useTranslation();
   const { projectId } = Route.useParams();
   const { data: project } = useSuspenseQuery(projectQuery(projectId));
+  const removeMember = useRemoveMember(project.id);
 
   // Archived projects are read-only — no member writes.
   const isArchived = project.status === 'archived';
@@ -74,7 +76,10 @@ function ProjectDetailPage() {
           }
         >
           <div className="overflow-hidden rounded-xl border border-border">
-            <MembersTable data={project.members} />
+            <MembersTable
+              data={project.members}
+              onRemove={isArchived ? undefined : (member) => removeMember.mutate(member.user_id)}
+            />
           </div>
         </Section>
 

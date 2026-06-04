@@ -54,6 +54,9 @@
       "columns": {
         "name": "Name",
         "role": "Role"
+      },
+      "actions": {
+        "remove": "Remove member"
       }
     },
     "entities": {
@@ -93,5 +96,9 @@
     "cancel": "Cancel",
     "success": "Member added",
     "error": "Couldn't add member. Please try again."
+  },
+  "removeMember": {
+    "success": "Member removed",
+    "error": "Couldn't remove member. Please try again."
   }
 }

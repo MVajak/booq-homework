@@ -9,11 +9,13 @@ import { getMembersColumns } from './columns';
 
 interface MembersTableProps {
   data: Member[];
+  /** When provided, each row gets a delete-action column. */
+  onRemove?: (member: Member) => void;
 }
 
-export function MembersTable({ data }: MembersTableProps) {
+export function MembersTable({ data, onRemove }: MembersTableProps) {
   const { t } = useTranslation();
-  const columns = useMemo(() => getMembersColumns(t), [t]);
+  const columns = useMemo(() => getMembersColumns(t, { onRemove }), [t, onRemove]);
 
   const table = useReactTable({
     data,
