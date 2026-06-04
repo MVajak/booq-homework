@@ -36,9 +36,11 @@ async function removeMember(_userId: Member['user_id']): Promise<void> {
 }
 
 /**
- * Adds a member with an optimistic append to the cached project. On failure it
- * rolls back; there is intentionally no invalidate (a refetch of the static JSON
- * would drop the optimistic member, since the mock has no persistence).
+ * Adds a member, appending it to the cached project only once the (mock) call
+ * succeeds. This is intentionally not optimistic: the hosting dialog stays open
+ * with a loading button during the call, then closes — and the new row appears
+ * together with that close, rather than behind a still-open dialog. There is
+ * intentionally no invalidate (a refetch of the static JSON has no persistence).
  */
 export function useAddMember(projectId: Project['id']) {
   const queryClient = useQueryClient();
@@ -46,29 +48,14 @@ export function useAddMember(projectId: Project['id']) {
 
   return useMutation({
     mutationFn: addMember,
-    onMutate: async (input: AddMemberInput) => {
-      const key = projectQuery(projectId).queryKey;
-      await queryClient.cancelQueries({ queryKey: key });
-      const previous = queryClient.getQueryData<Project>(key);
-
-      const optimisticMember: Member = {
-        user_id: `temp-${crypto.randomUUID()}`,
-        name: input.name.trim(),
-        role: input.role,
-      };
-      queryClient.setQueryData<Project>(key, (project) =>
-        project ? { ...project, members: [...project.members, optimisticMember] } : project
-      );
-
-      return { previous, key };
-    },
-    onError: (_error, _input, context) => {
-      if (context?.previous) {
-        queryClient.setQueryData(context.key, context.previous);
-      }
+    onError: () => {
       toast.error(t('addMember.error'));
     },
-    onSuccess: () => {
+    onSuccess: (member: Member) => {
+      const key = projectQuery(projectId).queryKey;
+      queryClient.setQueryData<Project>(key, (project) =>
+        project ? { ...project, members: [...project.members, member] } : project
+      );
       toast.success(t('addMember.success'));
     },
   });
